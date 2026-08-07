@@ -1,0 +1,33 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Install the latest PowerShell for new features and improvements! https://aka.ms/PSWindows
+
+PS C:\Windows\system32> cd "F:\Diwan17"
+PS F:\Diwan17> pnpm setup:local
+$ bash scripts/post-merge.sh
+Windows Subsystem for Linux has no installed distributions.
+You can resolve this by installing a distribution with the instructions below:
+
+Use 'wsl.exe --list --online' to list available distributions
+and 'wsl.exe --install <Distro>' to install.
+[ELIFECYCLE] Command failed with exit code 1.
+PS F:\Diwan17> pnpm dev
+$ pnpm --filter @workspace/api-server --filter @workspace/staff-portal run --parallel dev
+Scope: 2 of 9 workspace projects
+artifacts/api-server dev$ cross-env NODE_ENV=development pnpm run build && pnpm run start
+artifacts/staff-portal dev$ vite --config vite.config.ts --host 0.0.0.0
+artifacts/api-server dev: $ node ./build.mjs
+artifacts/staff-portal dev: error when starting dev server:
+artifacts/staff-portal dev: Error: Port 5000 is already in use
+artifacts/staff-portal dev:     at httpServerStart (file:///F:/Diwan17/node_modules/.pnpm/vite@8.1.5_@types+node@25.9_473cfdedc35f8e6f8c33f5fe9cd28462/node_modules/vite/dist/node/chunks/node.js:11424:10)
+artifacts/staff-portal dev:     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+artifacts/staff-portal dev:     at async startServer (file:///F:/Diwan17/node_modules/.pnpm/vite@8.1.5_@types+node@25.9_473cfdedc35f8e6f8c33f5fe9cd28462/node_modules/vite/dist/node/chunks/node.js:26083:30)
+artifacts/staff-portal dev:     at async Object.listen (file:///F:/Diwan17/node_modules/.pnpm/vite@8.1.5_@types+node@25.9_473cfdedc35f8e6f8c33f5fe9cd28462/node_modules/vite/dist/node/chunks/node.js:25900:4)
+artifacts/staff-portal dev:     at async CAC.<anonymous> (file:///F:/Diwan17/node_modules/.pnpm/vite@8.1.5_@types+node@25.9_473cfdedc35f8e6f8c33f5fe9cd28462/node_modules/vite/dist/node/cli.js:721:3)
+artifacts/staff-portal dev: Failed
+F:\Diwan17\artifacts\staff-portal:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @workspace/staff-portal@0.0.0 dev: `vite --config vite.config.ts --host 0.0.0.0`
+Exit status 1
+[ELIFECYCLE] Command failed with exit code 1.
+PS F:\Diwan17>

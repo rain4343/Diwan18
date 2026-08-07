@@ -1,0 +1,21 @@
+I need an ultra-robust, production-ready module for our electronic document management system (Diwan/Correspondence system) that handles Official Margins (هامش), Dynamic Dates (بەروار بە زمانی کوردی و فۆرماتی ڕاست), and Digital Signatures/Stamps on PDF documents and exported forms.
+
+Please implement the backend logic and frontend PDF rendering/templating engine with the following strict requirements:
+
+1. Kurdish Language & RTL Formatting Integrity:
+   - All text rendered for margins (هامش), administrative routing notes, and instructions must fully support Kurdish (Sorani) text, handling right-to-left (RTL) alignment properly without character reversal or font-breaking issues.
+   - Use standard Unicode Kurdish fonts (such as NRT, Rudaw, or Tahoma/Vazirmatn) embedded correctly in the PDF generation engine (e.g., pdfkit, puppeteer, jsPDF, or Python ReportLab/PyFPDF depending on our stack).
+
+2. Dynamic Official Date Engine:
+   - The system must automatically generate precise official timestamps and dates in Kurdish format (e.g., ڕێکەوت: ٢٥ / ٠٧ / ٢٠٢٦ یان بە نووسینی ناوەرۆکی ڕۆژ و مانگ بە کوردی ئەگەر پێویست بکات).
+   - Ensure the date synchronization relies on the system/server time zone accurately, formatted cleanly for official administrative correspondence.
+
+3. Margin (هامش) & Administrative Routing Layout:
+   - Create a clean, structured administrative box/template on the PDF layout where official margins (هامש), director/manager instructions, and notes are stamped or printed.
+   - The margin must display: The sender's name/title, the exact instruction text (هامش), the digital timestamp, and a unique verification identifier or mini QR code for authenticity.
+
+4. Digital Signature & Stamp Integration:
+   - Embed a secure visual digital signature representation (and/or cryptographic signature metadata) directly onto the designated signature block of the PDF document.
+   - Ensure the signature block includes the signer's full official title, department, and the exact date/time of signing, styled like formal government/institutional documents.
+
+Please provide the clean implementation code, required font configurations, and styling parameters to guarantee that when any document is exported or printed as a PDF, the margins, Kurdish typography, dates, and digital signatures look flawless, professional, and officially compliant.

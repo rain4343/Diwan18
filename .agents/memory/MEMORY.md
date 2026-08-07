@@ -1,0 +1,6 @@
+- [Single system-admin authorization pattern](system-admin-flag.md) — staff-portal restricts admin actions to one designated account via `users.is_system_admin`, not by role name.
+- [Transparent stamp technique](transparent-stamp-technique.md) — margin/signature overlays must use white-halo text (no background rects); SVG stamps embed the font as base64; QR always transparent.
+- [New modules schema and API patterns](new-modules-schema.md) — 8 new DB tables (workflow, assignments, cases, deadlines, notifications, audit_logs, permissions, tags) plus 8 new route files; frontend uses direct `apiFetch` (lib/api.ts) instead of regenerating the OpenAPI client.
+- [Imported artifact port alignment](imported-artifact-port.md) — artifact metadata can override Vite and workflow ports; keep all three declarations aligned for Replit webview startup.
+- [Leave approval routing](leave-approval-routing.md) — authenticated staff submit leave requests; administrative/personnel approvers decide; both sides receive targeted notifications.
+- [Windows local setup](windows-local-setup.md) — local setup must use a Node cross-platform runner; bash scripts trigger WSL errors on Windows without a Linux distribution.

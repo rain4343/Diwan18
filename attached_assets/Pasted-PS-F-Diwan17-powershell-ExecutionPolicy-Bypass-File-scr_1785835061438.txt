@@ -1,0 +1,41 @@
+PS F:\Diwan17> powershell -ExecutionPolicy Bypass -File .\scripts\start-local.ps1
+Updating local dependencies and database...
+$ node scripts/setup-local.mjs
+Installing dependencies...
+Failed to run pnpm.cmd: spawnSync pnpm.cmd EINVAL
+[ELIFECYCLE] Command failed with exit code 1.
+Stopping old process on port 5000: node (21720)
+Starting E-Diwan on http://localhost:5000 ...
+$ pnpm --filter @workspace/api-server --filter @workspace/staff-portal run --parallel dev
+Scope: 2 of 9 workspace projects
+artifacts/api-server dev$ cross-env NODE_ENV=development pnpm run build && pnpm run start
+artifacts/staff-portal dev$ vite --config vite.config.ts --host 0.0.0.0
+artifacts/staff-portal dev:   VITE v8.1.5  ready in 601 ms
+artifacts/staff-portal dev:   ➜  Local:   http://localhost:5000/
+artifacts/staff-portal dev:   ➜  Network: http://192.168.1.59:5000/
+artifacts/staff-portal dev:   ➜  Network: http://172.19.224.1:5000/
+artifacts/api-server dev: $ node ./build.mjs
+artifacts/api-server dev:   dist\index.mjs                   7.7mb
+artifacts/api-server dev:   dist\pino-worker.mjs           153.4kb
+artifacts/api-server dev:   dist\pino-file.mjs             142.0kb
+artifacts/api-server dev:   dist\pino-pretty.mjs           114.6kb
+artifacts/api-server dev:   dist\thread-stream-worker.mjs    7.3kb
+artifacts/api-server dev:   ...and 5 more output files...
+artifacts/api-server dev: Done in 1034ms
+artifacts/api-server dev: $ node --enable-source-maps ./dist/index.mjs
+artifacts/api-server dev: F:\Diwan17\lib\db\src\index.ts:8
+artifacts/api-server dev:   throw new Error(
+artifacts/api-server dev:         ^
+artifacts/api-server dev: Error: DATABASE_URL must be set. Did you forget to provision a database?
+artifacts/api-server dev:     at <anonymous> (F:\Diwan17\lib\db\src\index.ts:8:9)
+artifacts/api-server dev:     at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+artifacts/api-server dev:     at async node:internal/modules/esm/loader:643:26
+artifacts/api-server dev:     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+artifacts/api-server dev: Node.js v24.18.0
+artifacts/api-server dev: [ELIFECYCLE] Command failed with exit code 1.
+artifacts/api-server dev: Failed
+F:\Diwan17\artifacts\api-server:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @workspace/api-server@0.0.0 dev: `cross-env NODE_ENV=development pnpm run build && pnpm run start`
+Exit status 1
+[ELIFECYCLE] Command failed with exit code 1.
+PS F:\Diwan17>

@@ -1,0 +1,38 @@
+PS F:\Diwan17> git switch main
+>> git pull origin main
+Already on 'main'
+Your branch is ahead of 'origin/main' by 7 commits.
+  (use "git push" to publish your local commits)
+remote: Enumerating objects: 48, done.
+remote: Counting objects: 100% (48/48), done.
+remote: Compressing objects: 100% (21/21), done.
+remote: Total 34 (delta 17), reused 29 (delta 12), pack-reused 0 (from 0)
+Unpacking objects: 100% (34/34), 269.62 KiB | 201.00 KiB/s, done.
+From https://github.com/rain4343/Diwan17
+ * branch            main       -> FETCH_HEAD
+   8d9df92..9057f25  main       -> origin/main
+Updating 74c1c3d..9057f25
+Fast-forward
+ .agents/memory/MEMORY.md                           |    1 +
+ .agents/memory/windows-local-setup.md              |   10 +
+ attached_assets/2026-08-04_1785833871167.png       |  Bin 0 -> 301016 bytes
+ ...ht-C-Microsoft-Corporation-Al_1785834247533.txt |   33 +
+ lib/db/drizzle/0001_nebulous_madame_masque.sql     |  205 ++
+ lib/db/drizzle/meta/0001_snapshot.json             | 2015 ++++++++++++++++++++
+ lib/db/drizzle/meta/_journal.json                  |    7 +
+ package.json                                       |    2 +-
+ replit.md                                          |   34 +-
+ scripts/post-merge.sh                              |    8 +-
+ scripts/setup-local.mjs                            |   34 +
+ scripts/start-local.ps1                            |   24 +
+ 12 files changed, 2365 insertions(+), 8 deletions(-)
+ create mode 100644 .agents/memory/windows-local-setup.md
+ create mode 100644 attached_assets/2026-08-04_1785833871167.png
+ create mode 100644 attached_assets/Pasted-Windows-PowerShell-Copyright-C-Microsoft-Corporation-Al_1785834247533.txt
+ create mode 100644 lib/db/drizzle/0001_nebulous_madame_masque.sql
+ create mode 100644 lib/db/drizzle/meta/0001_snapshot.json
+ create mode 100644 scripts/setup-local.mjs
+ create mode 100644 scripts/start-local.ps1
+PS F:\Diwan17> Test-Path .\scripts\start-local.ps1
+True
+PS F:\Diwan17>

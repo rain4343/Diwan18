@@ -1,0 +1,78 @@
+import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
+
+export interface AuthUser {
+  id: number;
+  username: string;
+  full_name: string;
+  email: string;
+  is_system_admin: boolean;
+  /** Responsible of هۆبەی کارگێڕی و خۆیەتی — can approve/reject all leave requests */
+  is_leave_approver: boolean;
+  /** Primary department this user belongs to — null if unassigned */
+  department_id: number | null;
+  roles: string[];
+  /** "module.action" strings, e.g. ["documents.read", "users.create"] */
+  permissions: string[];
+}
+
+export const FORWARD_DOCUMENTS_ROLE = "ئاڕاستەکردنی نووسراو";
+
+interface AuthContextType {
+  user: AuthUser | null;
+  loading: boolean;
+  login: (username: string, password: string) => Promise<void>;
+  logout: () => Promise<void>;
+}
+
+const AuthContext = createContext<AuthContextType | null>(null);
+
+async function apiFetch(path: string, init?: RequestInit) {
+  const origin = window.location.origin;
+  const res = await fetch(`${origin}/api${path}`, {
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    ...init,
+  });
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.error ?? `HTTP ${res.status}`);
+  }
+  return res.json();
+}
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    apiFetch('/auth/me')
+      .then((u) => setUser(u))
+      .catch(() => setUser(null))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const login = useCallback(async (username: string, password: string) => {
+    const u = await apiFetch('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ username, password }),
+    });
+    setUser(u);
+  }, []);
+
+  const logout = useCallback(async () => {
+    await apiFetch('/auth/logout', { method: 'POST' });
+    setUser(null);
+  }, []);
+
+  return (
+    <AuthContext.Provider value={{ user, loading, login, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export function useAuth() {
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error('useAuth must be used inside <AuthProvider>');
+  return ctx;
+}

@@ -1,0 +1,19 @@
+{
+  "name": "A2",
+  "private": true,
+  "workspaces": [
+    "artifacts/*"
+  ],
+  "scripts": {
+    "dev": "pnpm --filter @workspace/api-server --filter @workspace/staff-portal run --parallel dev",
+    "build": "pnpm -r run build",
+    "setup:local": "node scripts/setup-local.mjs"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.30.0",
+    "prettier": "^3.8.4"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  }
+}
